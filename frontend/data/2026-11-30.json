@@ -1,0 +1,174 @@
+{
+  "date": "2026-11-30",
+  "date_display": "2026年11月30日",
+  "articles": [
+    {
+      "headline": "翻新周末：两台Silicon Graphics Fuel工作站",
+      "one_liner": "SGI Fuel工作站电源反复烧毁，作者决定改装标准ATX电源并顺带排查备用机。",
+      "key_points": [
+        "SGI在2002年推出Fuel，本质是把多节点Origin 3000服务器压缩成单节点PC式塔机，搭载MIPS R14000A。它计算力扎实，但受制于机箱形态、老化技术和市场定位，存在明显妥协，在SGI爱好者中评价两极，尤其因烧芯片、吃电源和时钟电池而饱受诟病。",
+        "作者的主力机是顶配4GB内存、900MHz、V12 DCD显卡的Fuel，在连续烧掉又一个NOS（新旧库存）电源后，他决定改装为标准ATX电源，这需要若干步骤和一块自制转接板，目标是彻底解决它对原厂电源的饥渴。",
+        "文章回溯了SGI的衰落背景：1992年以3.33亿美元收购MIPS，1996年以7.4亿美元收购刚走出破产的Cray，而1997年1月Octane发布时，DEC、HP、IBM、Sun集体降价30%到40%，基于PC硬件的Windows NT机器销量一年翻三倍，并已侵入国防、CAD和制造等SGI真正的利润腹地。"
+      ],
+      "detailed_analysis": "文章从一个具体故障切入：作者的顶配Fuel又烧了一个NOS电源，于是动手把它改成标准ATX供电，同时检查一台同样点不亮的800MHz备用机。但作者没有停留在维修层面，而是用大段篇幅解释Fuel为什么会是现在这个样子。它诞生于SGI的黄昏期：公司一边准备转向Itanium，一边还想从MIPS遗产里再榨出一点价值，于是把Origin 3000服务器砍成单节点塞进PC塔机。这种出身决定了Fuel的尴尬：比PC更像PC，所以改装和替换反而可行，但也继承了高功耗和脆弱供电。文章随后倒叙SGI在90年代中期的连环失误，收购MIPS得罪客户，收购Cray拖累管理资源，而1997年Octane上市时正撞上全行业降价和NT工作站的崛起。这条线索解释了为什么一台2002年的工作站会如此依赖脆弱的原厂电源，也解释了作者为什么选择改装而不是继续找原厂件。",
+      "key_insight": "这篇文章表面是维修记录，实际揭示了一个被忽视的规律：当专有平台走向衰亡，它的硬件反而会因为\"足够像PC\"而获得第二次生命。Fuel的PC式结构在当年是妥协，在今天却是它可维护、可改装的前提。SGI越是向PC靠拢，越容易被PC生态替代；但也正因为靠拢，它才没有和那些完全封闭的RISC工作站一起彻底变成废铁。这是专有系统衰亡时一种略带讽刺的遗产。",
+      "why_it_matters": "这类文章的价值不在SGI本身，而在于它示范了一种正在变得稀缺的能力：为停产硬件做逆向工程式的供电改造。随着大量工业设备、科研仪器和复古计算平台进入\"原厂件绝迹\"的阶段，能读懂电源时序、自制转接板、判断替代方案的工程师会越来越吃香。对做嵌入式或硬件维护的人来说，这是一份可复用的方法论；对产品经理而言，它提醒你：设计时留下的可替换性，决定了产品二十年后的命运。",
+      "tags": [
+        "SGI Fuel",
+        "ATX电源改装",
+        "MIPS工作站"
+      ],
+      "level": "中级",
+      "source": "oldvcr.blogspot.com",
+      "generated_at": "2026-11-30T07:18:45.674793",
+      "id": "ff289e51a96a149089ac4678d43053d0",
+      "link": "https://oldvcr.blogspot.com/2026/11/refurb-weekend-silicon-graphics-fuel.html",
+      "published": "2026-11-30T04:20:45+00:00",
+      "author": "ClassicHasClass (noreply@blogger.com)"
+    },
+    {
+      "headline": "每周更新532：HIBP命令行工具、MZK9-GH0、AI泄露披露分析",
+      "one_liner": "HIBP 推出命令行工具，并让 AI 分析数百封泄露披露邮件。",
+      "key_points": [
+        "HIBP CLI 把 Have I Been Pwned 的查询能力从网页和 API 搬进终端，工程师可以在脚本和 CI 流程里直接批量核验账号是否出现在泄露库中，不必再手动打开浏览器逐条查。这是 Troy Hunt 把安全数据产品化、工具化的又一步。",
+        "MZK9-GH0 是本期提到的具体泄露事件代号，属于每周更新里持续追踪的样本之一。这类编号式命名方便社区在后续披露、取证和讨论中引用同一事件，也体现 HIBP 对泄露事件的归档式处理习惯。",
+        "Troy 让 Claude 分析自己收到的数百封被黑公司发来的披露邮件，写成一篇可读性很高的分析文章。他本人读\"关于自己邮件的博客\"时感到既熟悉又陌生，并称这是 2026 年 AI 带来的、他此前没预料到的惊喜之一。"
+      ],
+      "detailed_analysis": "这期的核心是两件事叠在一起。一是 HIBP 终于有了 CLI，意味着这个全球最大的泄露查询库从\"人查\"走向\"机器查\"，可以嵌进自动化流程。二是 Troy 把几百封企业泄露披露邮件交给 Claude 做归纳分析，产出了一篇讲\"为什么披露这么难\"的文章，而且可读性出乎他意料。他自己读的时候有种诡异的熟悉感，因为素材就是他的收件箱。逻辑主线其实是：安全数据的价值不只在数据本身，而在于能不能被工具调用、被 AI 消化成可行动的结论。顺带他还吐槽了新移动设备的音画不同步问题，在问是 YouTube 还是 DJI 的锅。",
+      "key_insight": "真正的信号不是\"AI 会写博客\"，而是安全运营的输入端正在被 AI 接管。几百封格式混乱、措辞各异的披露邮件，过去只能靠人硬读，现在可以批量结构化。这意味着安全团队处理外部情报的瓶颈，正从\"读不完\"转向\"如何验证 AI 的归纳是否可靠\"。",
+      "why_it_matters": "泄露披露长期是安全行业的灰色地带：企业拖延、措辞模糊、责任推诿。AI 让大规模分析这些邮件第一次变得可行，等于给披露质量做了一次可量化的审计。对安全工程师和合规负责人来说，现在该考虑的是把 HIBP CLI 接进自有监控，并评估用 LLM 处理外部安全情报的准确率边界。",
+      "tags": [
+        "HIBP",
+        "数据泄露披露",
+        "AI 文本分析"
+      ],
+      "level": "中级",
+      "source": "troyhunt.com",
+      "generated_at": "2026-11-30T07:18:52.026681",
+      "id": "fac87b1960275acd45274f9435b49439",
+      "link": "https://www.troyhunt.com/weekly-update-532/",
+      "published": "2026-11-30T04:14:45+00:00",
+      "author": "Troy Hunt"
+    },
+    {
+      "headline": "Lenny播客：编码已解决——我们接下来做什么？——西蒙·威利森",
+      "one_liner": "写代码正在贬值，判断力和工程素养才是新护城河。",
+      "key_points": [
+        "Willison 明确区分了\"打字写代码\"和\"工程能力\"：前者正在消失，后者涵盖判断什么值得建、权衡取舍、保证性能与安全，这些仍是工程师的核心职责。他的关键论据是，正因为他具备工程技能，才能如此快速地驾驭编码代理。",
+        "他给出一个自我验证的预测：50% 的工程师用 AI 写 95% 的代码，这个目标在他能观察到的工程师群体中已经实现。但他同时修正了另一个预测，原本认为中层工程师最受冲击，现在怀疑真正危险的是初级工程师。",
+        "节目索引里两个话题值得单独拎出：一是\"默认护城河已消失\"，指通用能力不再构成竞争壁垒；二是把提示注入比作\"没有发生的挑战者号灾难\"，暗示这类安全风险尚未引发足够警觉。"
+      ],
+      "detailed_analysis": "这是 Willison 第二次上 Lenny 播客，距上次约七个月，主题是编码代理普及后软件工程发生了什么。他的核心论证很朴素：AI 拿走了写代码这个动作，但没拿走工程师的判断力。他反问，一个不深入技术细节、非专业的人，能否造出不仅自用、还能给别人用的软件？他的答案是不能。节目还覆盖了 AI 狂热、机器人是否需要世界模型、数学家处境更糟、代理没有自主性等话题，最后用几个预测复盘收尾，包括一个关于鸮鹦鹉繁殖季的玩笑式预测。",
+      "key_insight": "\"默认护城河已消失\"是全文最锋利的商业信号：当写代码变得廉价，靠技术实现本身建立的壁垒迅速蒸发，价值向问题定义、品味和分发迁移。Willison 用自身经历佐证，工程素养是加速器而非被替代项，这实际上在重新定价\"经验\"。",
+      "why_it_matters": "时间点很关键：编码代理已从尝鲜进入日常使用，Willison 能观察到 95% 代码由 AI 写成的群体，说明拐点已过而非将至。对开发者，行动是刻意练习判断与评审而非语法；对架构师，要重新设计安全边界，提示注入不是理论风险；对产品经理，护城河假设需要重估。",
+      "tags": [
+        "编码代理",
+        "提示注入",
+        "工程师角色"
+      ],
+      "level": "中级",
+      "source": "simonwillison.net",
+      "generated_at": "2026-11-30T07:19:00.847897",
+      "id": "bba992f866d18084d96e931edf18fc73",
+      "link": "https://simonwillison.net/2026/Nov/29/lennys-podcast/",
+      "published": "2026-11-29T23:58:09+00:00",
+      "author": "simonwillison.net"
+    },
+    {
+      "headline": "sqlite-utils 4.2.2",
+      "one_liner": "sqlite-utils 4.2.2 是一次大规模社区贡献驱动的 bugfix 版本。",
+      "key_points": [
+        "这个版本被作者定性为\"pretty sizable bugfix release\"，即修复量相当可观的一次补丁发布，而非引入新功能的小版本。对依赖 sqlite-utils 的项目来说，这意味着升级前值得查看 changelog 确认是否命中自己踩过的坑。",
+        "贡献者名单列出 11 人：Sanidhya Saluja、Caldera、Ilya Khalafi、Syed Ahnaf Raza、Pengyi Peng、Agustin Saiz、Yewan Moon、Zihan Dai、Tanbir Hossain Ramim、Peter Olkhovets、LucioLiu。一个单人维护的开源工具能聚集这么多外部贡献者，说明其 issue 队列有足够的\"新手可上手\"空间。",
+        "发布说明本身极简，只给出 GitHub release 链接和贡献者致谢，没有逐条罗列修复内容。真正的技术细节需要点进 GitHub release 页面才能看到，这本身也提示读者：这条信息是入口，不是终点。"
+      ],
+      "detailed_analysis": "sqlite-utils 是 Simon Willison 维护的 SQLite 命令行工具与 Python 库，用来快速导入、查询、转换 SQLite 数据。这次 4.2.2 是一个 bugfix 版本，作者自己形容\"相当可观\"，并特意点名了十多位外部贡献者。逻辑主线很清楚：一个成熟的小工具进入社区共建阶段，维护者把一批分散的缺陷修复合并发布。文章本身信息量不大，价值在于它是一个索引——告诉你该去 GitHub release 页面看具体修了什么。对使用者而言，这是一次常规但值得跟进的升级。",
+      "key_insight": "十多位贡献者集中出现在一个 bugfix 版本里，说明这个项目的贡献门槛被刻意做低了：文档清晰、issue 标注友好、维护者愿意 review 外部 PR。这比修复本身更有信号意义——它展示了一个个人项目如何靠社区分摊维护成本，避免沦为\"作者没空就烂尾\"的典型。",
+      "why_it_matters": "sqlite-utils 已到 4.x，API 趋于稳定，此时大量 bugfix 涌入通常意味着真实用户在生产场景中踩到了边角问题。如果你在数据管道或本地分析工具里用它，现在正是核对版本、评估升级的时机；如果你在选型，这个活跃的贡献者生态是它比同类工具更耐用的证据。",
+      "tags": [
+        "sqlite-utils",
+        "bugfix release",
+        "开源社区贡献"
+      ],
+      "level": "初级",
+      "source": "simonwillison.net",
+      "generated_at": "2026-11-30T07:19:09.446726",
+      "id": "f5482ec0c0fd518dbbbac37b9a754dea",
+      "link": "https://simonwillison.net/2026/Nov/29/sqlite-utils/",
+      "published": "2026-11-29T22:28:22+00:00",
+      "author": "simonwillison.net"
+    },
+    {
+      "headline": "入围者",
+      "one_liner": "Finalist借iPhone Duo折叠形态，把纸质手账隐喻做成了可随姿态切换的界面。",
+      "key_points": [
+        "Finalist针对iPhone Duo的三种姿态分别设计了界面：合上时显示日程与未完成习惯，展开时左侧时间线、右侧任务，可拖拽把事项\"铅笔\"进当天，像笔记本一样支起时则突出距下一任务剩余时间并附日程。这种\"姿态即功能\"的设计不是简单适配，而是把硬件形态直接变成交互语义。",
+        "文章强调Finalist的Markdown笔记可与Obsidian互通，同时具备planner swimlanes、Journal、Pencil手绘、Reminders和Lists。对已经在Obsidian里沉淀笔记的用户，这意味着不必迁移数据就能获得一个原生规划器，跨工具的数据可携带性是它区别于封闭待办应用的关键。",
+        "作者John Gruber自去年12月Finalist首次赞助DF起持续使用，明确表示\"一年前就是好应用，此后又加了一堆好功能\"。这条时间线比任何功能列表都有说服力：它说明产品在赞助之后仍在迭代，而非靠一次投放吃老本。Finalist还被苹果列入\"Great Apps on iPhone Duo\"专题。"
+      ],
+      "detailed_analysis": "这篇文章本质是一篇赞助帖，但Gruber的处理方式值得注意：他没有罗列功能，而是先给Finalist一个定位——受纸质规划器启发的独立开发者应用，然后指出iPhone Duo让这个隐喻第一次有了\"完美对应的硬件\"。接着他用三种折叠姿态把抽象定位落成具体场景，再补上Markdown与Obsidian互通、Pencil手绘等能力，证明它不只是形态噱头。最后用自己持续使用近一年的经历背书，并回链去年那篇更长的评测。整条逻辑是：定位、硬件契合、功能厚度、长期使用验证。",
+      "key_insight": "折叠屏的真正价值不在屏幕变大，而在\"姿态\"成为新的交互维度。Finalist把合上、展开、支起分别映射到查看、规划、计时三种心智状态，这比单纯拉伸布局更接近纸本手账的使用节奏。对工具类开发者，这是一个信号：适配新形态的机会在于重新设计状态机，而非做响应式放大。",
+      "why_it_matters": "iPhone Duo代表折叠形态进入主流iPhone产品线，第三方应用第一次有了足够大的用户基数去认真对待\"姿态感知\"设计。苹果主动做\"Great Apps on iPhone Duo\"专题，说明平台方在推这个叙事。对产品经理，现在是把核心流程按物理姿态重新拆解的时间窗口；对开发者，姿态切换的API与状态持久化会成为新的基本功。",
+      "tags": [
+        "折叠屏交互",
+        "姿态感知设计",
+        "Markdown互操作"
+      ],
+      "level": "初级",
+      "source": "daringfireball.net",
+      "generated_at": "2026-11-30T07:19:19.532822",
+      "id": "4ca15152fd93cba97c7261202d8717be",
+      "link": "https://www.finalist.works/iphone-duo-planner/?utm_source=df-nov-2026",
+      "published": "2026-11-29T22:07:57+00:00",
+      "author": "John Gruber"
+    },
+    {
+      "headline": "瓢虫浏览器进入Alpha阶段",
+      "one_liner": "首个从零自研的浏览器引擎进入 alpha，但浏览器外壳仍很粗糙。",
+      "key_points": [
+        "Ladybird 的引擎完全自研，不基于 Blink、WebKit、Gecko 的任何代码，连 JavaScript 和 WebAssembly 引擎也自己写。现代浏览器引擎只有三个，且 Blink 2013 年从 WebKit 分叉、WebKit 2003 年从 KHTML 分叉，Ladybird 是 1990 年代以来第一个真正从零开始的渲染引擎。",
+        "Gruber 实测后认为它快、页面渲染看似完美、也高效，但浏览器外壳像 Chromium：标签关闭按钮在右侧，设置和关于窗口用 HTML 在标签页里渲染，拖放功能不可用。alpha 阶段部分网站不工作、会崩溃，用户可从浏览器内上报坏站，崩溃后可先读报告再决定是否发送。",
+        "项目的独立性是核心卖点：它不由 Apple、Google 这类公司主导。Gruber 明确说，从实用角度它还不够吸引人，但对 Web 生态有第二个实现、尤其来自非巨头主导的项目，是好事。"
+      ],
+      "detailed_analysis": "这篇文章其实是两条线。第一条是 Andreas Kling 宣布 Ladybird 进入 alpha，macOS 和 Linux 可下载，引擎从零自研、不是分叉，浏览器外壳简陋但能用，崩溃和坏站都鼓励用户上报。第二条是 Gruber 的实测评论：他承认这是令人惊叹的工程，因为现代 Web 引擎只剩 Gecko、WebKit、Blink 三家，后两者还都是分叉来的，Ladybird 是几十年来第一个真正从零写的引擎。但他也直说，实际用起来没那么吸引人，外壳像 Chromium、拖放不工作。结论是：工程上值得敬佩，实用上还早，但 Web 需要这样一个独立实现。",
+      "key_insight": "浏览器引擎的护城河从来不只是渲染正确性，而是外壳体验、兼容性长尾和生态惯性。Ladybird 选择先证明\"从零也能跑起来\"，把外壳粗糙当作可接受的代价，这其实是把最难、最不可替代的部分先做了。对行业而言，它的价值不在于短期抢用户，而在于给 Web 标准提供一个不受广告和平台利益绑架的第四种实现。",
+      "why_it_matters": "Web 平台长期被三家引擎垄断，标准制定越来越受 Chromium 事实标准影响。Ladybird 进入 alpha 意味着\"独立引擎\"从口号变成可下载的软件，开发者现在就能实测兼容性、上报坏站，影响它的方向。对架构师和产品经理，这是评估\"Web 是否只剩一条路\"的活样本；对开发者，早期参与能塑造一个非巨头主导的引擎。",
+      "tags": [
+        "浏览器引擎",
+        "Web 标准",
+        "开源项目"
+      ],
+      "level": "初级",
+      "source": "daringfireball.net",
+      "generated_at": "2026-11-30T07:19:28.572525",
+      "id": "17de5cdec97671afff9e6b7c54564e9e",
+      "link": "https://ladybird.org/posts/alpha/",
+      "published": "2026-11-29T18:00:05+00:00",
+      "author": "John Gruber"
+    },
+    {
+      "headline": "Laserweb：在浏览器及Android和ChromeOS上解码播放4K超高清蓝光光盘",
+      "one_liner": "浏览器加一个转发SCSI命令的守护进程，就能直接播放4K UHD蓝光原盘。",
+      "key_points": [
+        "技术栈组合很直接：WebAssembly编译libbluray和libdvdread解析光盘文件系统并下发SCSI命令，WebSocket做双向数据隧道，WebCodecs调用硬件解码H.264/H.265，不支持的编码（如DVD的MPEG-2）用ffmpeg编译成wasm软解。全程无重编码，画质无损。",
+        "实测覆盖面超出预期：DVD、1080p H.264蓝光、4K UHD蓝光都能放，跑在Chrome和Firefox上，横跨Linux、Windows 10、ChromeOS、macOS，还包括9年前的Galaxy Tab S3、iPhone 12、Moto G 2021。老平板的HEVC硬解足以流畅播放4K。",
+        "移植成本极低：libbluray和libdvdread几乎不需要改动就能在浏览器里远程工作，大部分补丁反而是为了移除libdvdcss和libaacs的DRM支持。作者据此判断这两个库的设计质量很高。另外LLM还声称在Chrome WebCodecs路径里发现两个bug，包括Linux无头模式下HEVC Main10丢失GPU上下文。"
+      ],
+      "detailed_analysis": "作者在做Optical Endgame（向国会图书馆申请豁免光盘DRM规避限制）时意识到，浏览器其实已经凑齐了播放光盘所需的全部零件：wasm跑现成的光盘解析库，WebSocket连本地守护进程转发SCSI命令，WebCodecs吃硬件解码，缺的编解码器用ffmpeg的wasm版本兜底，剩下就是缓冲和音画同步的工程活。于是他用LLM把这个想法做成了可运行的原型Laserweb，在大量设备上验证通过，还顺手发现ChromeOS可以把光盘挂载为可移动介质，于是做出一个无需守护进程的浏览器扩展版本，等于给这个已死的平台补上原生播放器。整个项目的定位是给DRM豁免申请提供技术证据。",
+      "key_insight": "这件事的真正信号不是\"浏览器能放蓝光\"，而是现代Web平台的能力边界已经宽到可以绕开操作系统和厂商的播放软件栈。过去4K UHD播放被PowerDVD这类商业软件和硬件认证牢牢锁死，现在一个wasm库加一个本地守护进程就复现了核心链路。作者把成果当作政策论据而非产品，说明技术可行性本身正在成为撬动DRM规则的杠杆。",
+      "why_it_matters": "三个条件同时成熟：WebCodecs在主流浏览器落地并支持HEVC硬解，wasm工具链足够成熟到能编译libbluray和ffmpeg，LLM把原型开发成本压到个人可承受。对开发者来说，这是一份\"浏览器作为通用媒体运行时\"的可行性样本；对做媒体、远程播放、虚拟光驱类产品的团队，SCSI-over-WebSocket加WebCodecs这条链路值得直接借鉴。政策层面，DRM豁免的公众意见征集也正处在窗口期。",
+      "tags": [
+        "WebCodecs",
+        "WebAssembly",
+        "蓝光DRM"
+      ],
+      "level": "中级",
+      "source": "jayd.ml",
+      "generated_at": "2026-11-30T07:19:38.681617",
+      "id": "71bf69f0ca5b841392dfff20b6c52279",
+      "link": "https://jayd.ml/2026/11/29/laserweb-playing-4k-uhd-in-browser.html",
+      "published": "2026-11-29T08:55:00+00:00",
+      "author": "Jayden Milne (blog@jayd.ml)"
+    }
+  ]
+}

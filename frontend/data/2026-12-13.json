@@ -1,0 +1,174 @@
+{
+  "date": "2026-12-13",
+  "date_display": "2026年12月13日",
+  "articles": [
+    {
+      "headline": "软件缺陷是社会建构的",
+      "one_liner": "Bug 不是程序的属性，而是程序与\"谁说了算\"之间关系的产物。",
+      "key_points": [
+        "作者举了自己做 onboarding 流程的例子：他花几天把用户无法交互的步骤隐藏掉，体验更优雅，结果用户报告\"间歇性视觉 bug，我看不到设置 Y 但同事能\"。结论是展示\"你不能设置什么\"和展示\"你能设置什么\"同样重要，于是回滚，把\"功能\"当\"bug\"修掉。",
+        "文章区分了三种\"谁定义 bug\"：小项目里是开发者意图与程序的差距；稍大的项目里是用户预期与程序的差距；大公司里是所有者（老板、大客户）的判定。作者直言，开发者回\"这不是 bug 是 feature\"，几乎没有用户会因此觉得\"有道理，我的错\"。",
+        "作者用\"公平\"作类比回应\"崩溃、500 错误这种明显 bug 怎么算社会建构\"：社会建构概念也有显而易见的一端，那些案例之所以明显，是因为所有人都同意它是 bug，而不是反过来。仍然是人在判定。"
+      ],
+      "detailed_analysis": "文章要解决的是一个老争论：bug 到底是不是客观事实。作者的思路是先承认速度、内存是程序的\"硬事实\"，再把 bug 从程序属性里剥离出来，定义为程序与人的关系。然后他按项目规模拆解\"哪些人算数\"：个人项目开发者说了算，产品阶段用户说了算，大公司里老板和大客户说了算。最后用\"公平\"类比化解\"明显 bug\"的反驳。整条线其实是在说：与其争论某个问题算不算 bug，不如先问清楚在这个项目里谁有判定权，搞错了这个，软件就会永远\"有 bug\"。",
+      "key_insight": "这篇文章真正的实践价值在于把\"bug 判定权\"变成了一个可管理的工程变量。很多团队的内耗不是修不完 bug，而是开发者、用户、老板三方对\"什么算 bug\"没有共识。作者暗示的解法不是追求客观，而是显式地确认判定权归属，并在跨过规模边界时主动切换心智模式，否则会用个人项目的标准去服务产品用户。",
+      "why_it_matters": "AI 辅助编程让\"代码能跑\"变得廉价，功能交付速度远超以往，于是\"这算不算 bug\"的争议会成倍增加，因为写代码的人和判定 bug 的人越来越不是同一批人。对开发者意味着要更早问清判定权；对产品经理意味着用户预期管理就是 bug 管理；对架构师意味着要设计让\"不能做什么\"可见的界面，而不只是隐藏它。",
+      "tags": [
+        "bug 定义",
+        "社会建构",
+        "产品预期管理"
+      ],
+      "level": "中级",
+      "source": "seangoedecke.com",
+      "generated_at": "2026-12-13T12:37:53.959272",
+      "id": "ad453b4574c94154d1626a927d09c6e4",
+      "link": "https://seangoedecke.com/software-bugs-are-socially-constructed/",
+      "published": "2026-12-13T00:00:00+00:00",
+      "author": "seangoedecke.com"
+    },
+    {
+      "headline": "Datasette支持Bluesky登录，附Datasette权限介绍（降临节日12）",
+      "one_liner": "Datasette 用 AT Protocol 身份实现免配置登录，顺带讲清权限模型。",
+      "key_points": [
+        "datasette-auth-atproto 插件让 Datasette 实例支持\"Sign in with Bluesky\"及任意 AT Protocol 身份登录，与 datasette-auth-github 的关键差异在于无需事先在第三方服务注册 OAuth 提供方，装完插件即刻可用。",
+        "文章把认证与权限的完整文档链接放在显眼位置（docs.datasette.io 的 authentication 页面），说明这个插件的真正价值不只是登录入口，而是接入 Datasette 已有的权限体系，登录身份可以直接用于后续的访问控制判断。",
+        "这是 Advent Calendar 第 12 天的视频内容，形式是视频而非长文，意味着实操演示占主导：插件安装、登录流程、权限配置的现场演示比文字描述更能体现\"开箱即用\"这个卖点。"
+      ],
+      "detailed_analysis": "Datasette 一直支持多种认证方式，但 GitHub 那套要先去第三方配置 OAuth 应用，对想快速搭个内部数据浏览界面的人来说是个摩擦点。AT Protocol 的身份体系改变了这个前提：Bluesky 的账号本身就是去中心化的可验证身份，插件可以直接对接，省掉注册 OAuth 提供方这一步。视频借这个新插件做引子，系统讲了 Datasette 的认证与权限怎么配合——谁能登录是一层，登录后能看哪些表、跑哪些查询是另一层。核心结论是：身份接入的门槛被压到接近零，权限控制仍然留在 Datasette 自己的配置里。",
+      "key_insight": "这件事的信号是 AT Protocol 正在从社交产品的基础设施变成通用的身份层。当\"用 Bluesky 登录\"像\"用 GitHub 登录\"一样成为插件生态里的标准选项，去中心化身份就开始侵蚀传统 OAuth 的默认地位。对 Datasette 这类自托管工具而言，免配置登录降低的不只是安装成本，更是让\"给内部数据加一层身份门禁\"从需要规划的事变成顺手的事。",
+      "why_it_matters": "AT Protocol 的账号规模和开发者工具链到最近才足以支撑第三方应用把它当身份提供方用，两年前这个插件没有现实基础。对开发者来说，值得动手试装一次，评估能否替换现有的 OAuth 配置流程；对架构师来说，这是一个观察点：身份层是否正在从\"平台授权\"转向\"协议自证\"，会直接影响未来自托管系统的认证设计。产品经理则应留意，登录方式的摩擦每降一档，工具的实际使用率就会上一个台阶。",
+      "tags": [
+        "Datasette",
+        "AT Protocol",
+        "认证与权限"
+      ],
+      "level": "中级",
+      "source": "simonwillison.net",
+      "generated_at": "2026-12-13T12:37:58.029115",
+      "id": "0f44619cb71154b1d5b2802b5d1deece",
+      "link": "https://simonwillison.net/2026/Dec/12/sign-in-with-bluesky/",
+      "published": "2026-12-12T23:54:53+00:00",
+      "author": "simonwillison.net"
+    },
+    {
+      "headline": "Copilot Money",
+      "one_liner": "这是一篇赞助帖，不是新闻：Copilot Money 上线 AI 财务助手。",
+      "key_points": [
+        "这是 Daring Fireball 的赞助内容，作者 Gruber 明确标注\"sponsoring this week at DF\"，并附上折扣码 DARING（DF 读者可获两个月免费）。把它当产品广告读，而不是当评测读。",
+        "新功能叫 Money Assistant，首发仅限 iPhone，是一个主动型 AI agent：自动整理交易记录、识别消费变化、生成待你批准的调整建议，还能回答\"我能否按时退休\"这类问题。",
+        "隐私承诺具体到两点：财务数据不出售、不用于训练外部 AI 模型；同时提供 Copilot Connector，可把数据接入 Claude 或 ChatGPT。Gruber 自称自 2021 年起就是付费用户。"
+      ],
+      "detailed_analysis": "这篇文章的本质是一次赞助投放，Gruber 用个人背书为它增信：他从 2021 年 Copilot 首次赞助 DF 起就是付费用户，称赞其原生应用设计和对用户而非广告主的聚焦，并强调这次加 AI 的方式延续了同样的谨慎与隐私取向。产品层面，Copilot Money 把支出、预算、投资、净资产整合在 iPhone、iPad、Mac 和网页端，新加入的 Money Assistant 走\"主动整理加人工批准\"的路线，而不是让 AI 直接动你的钱。对读者的实际价值，是知道有这么一个产品存在，以及一个折扣码。",
+      "key_insight": "\"AI 建议、人来批准\"这个交互模式值得注意：财务场景里信任成本极高，让 agent 只做整理和提议、把执行权留给用户，是当前 AI 产品落地高风险领域的通用解法。另一个信号是 Copilot Connector 主动把数据送往 Claude 和 ChatGPT，说明独立应用正在把自己定位为模型之上的数据层，而非与模型竞争。",
+      "why_it_matters": "个人财务是 AI agent 最自然的试验场：数据结构化、任务重复、错误可回滚。但这类产品真正的门槛不在模型能力，而在数据接入的稳定性和隐私叙事能否站住。对产品经理来说，值得观察的是\"提议加批准\"这种半自动模式会不会成为金融类 agent 的标准形态；对开发者来说，Connector 这类\"应用即数据源\"的定位，是独立工具在模型时代的生存策略之一。",
+      "tags": [
+        "AI agent",
+        "个人财务",
+        "隐私"
+      ],
+      "level": "初级",
+      "source": "daringfireball.net",
+      "generated_at": "2026-12-13T12:38:01.654496",
+      "id": "563bcbcac582ec3ae8492431fdcb7129",
+      "link": "https://www.copilot.money/download?utm_source=daringfireball&utm_medium=editorial&utm_campaign=daringfireball_120726&promo=DARING",
+      "published": "2026-12-12T23:39:16+00:00",
+      "author": "John Gruber"
+    },
+    {
+      "headline": "datasette-auth-atproto 0.1",
+      "one_liner": "AT Protocol 让 OAuth 登录摆脱了开发者后台配置。",
+      "key_points": [
+        "文章强调的核心卖点是\"零配置\"：用 GitHub 或 Google 做 OAuth，你得先去它们迷宫般的开发者后台注册应用、拿 client ID 和 secret；而 AT Protocol 只需安装 Datasette 插件即可完成接入，省掉了整个集成配置环节。",
+        "身份标识采用 URL 形态的 handle，作者自己的就是 `simonwillison.net`，登录流程直接从这个类域名标识发起。这种设计与 OpenAI 的登录体验相似，意味着身份系统可以脱离中心化平台的账号体系独立运作。",
+        "这是 Datasette 生态的一个认证插件，发布版本为 0.1，同时配有当天的 advent 视频讲解。它让任意 Datasette 实例都能接受 Bluesky 账号或其他兼容 AT Protocol 的标识登录，把去中心化身份直接接入了数据发布工具。"
+      ],
+      "detailed_analysis": "Datasette 一直缺一个轻量的登录方案，传统 OAuth 提供商要求你先去它们的控制台做一堆配置，对小项目和自托管实例来说门槛不低。这个插件的思路是把认证交给 AT Protocol：用户的 handle 本身就是身份，登录时用它发起流程，插件装好就能用，不需要任何第三方后台操作。作者认为这种\"无需设置\"的体验是 Bluesky 登录最大的优势，甚至把它和 OpenAI 的登录方式相提并论。本质上，它把去中心化身份协议变成了一个即插即用的认证后端。",
+      "key_insight": "真正的信号不是又一个登录插件，而是 OAuth 的\"配置成本\"正在被协议层消解。中心化身份提供商靠开发者后台构筑的接入摩擦，恰恰是它们锁定生态的手段；AT Protocol 把身份做成可解析的公开标识，等于绕开了这道关卡。对自托管和小型项目而言，这可能比\"去中心化\"的理念叙事更有实际吸引力。",
+      "why_it_matters": "AT Protocol 的生态在 2024 年才逐步成熟到能支撑第三方 OAuth 流程，Bluesky 的用户规模也刚跨过值得接入的门槛。对开发者来说，现在可以认真评估把 AT Protocol 作为备选身份源，尤其是那些不想维护多个 OAuth 集成的自托管项目；对架构师而言，这是一个观察\"身份即协议\"能否落地的低成本样本。",
+      "tags": [
+        "AT Protocol",
+        "OAuth",
+        "Datasette"
+      ],
+      "level": "初级",
+      "source": "simonwillison.net",
+      "generated_at": "2026-12-13T12:38:05.375850",
+      "id": "53c7ddeb3c7f34d287c4fff176a12381",
+      "link": "https://simonwillison.net/2026/Dec/12/datasette-auth-atproto/",
+      "published": "2026-12-12T23:35:39+00:00",
+      "author": "simonwillison.net"
+    },
+    {
+      "headline": "SoundSource 6.3与新版macOS 27.3应用权限警告",
+      "one_liner": "苹果在27.3点版本突袭式收紧权限，第三方音频工具被迫紧急返工。",
+      "key_points": [
+        "Rogue Amoeba披露，从27.3 beta 2到正式发布只有约一个月，团队不得不放下新功能开发，把时间花在重实现已有功能和帮用户走通笨拙的授权流程上，这种\"看不见的成本\"直接侵蚀产品迭代节奏。",
+        "John Gruber指出，苹果的理由是权限安全\"太重要不能等27.8\"，但他反问：既然重要，为何只给一个月测试期？他认为27.4（预计次年3月底发布）才是合理窗口，能给开发者和苹果自己都留出打磨UI文案的时间。",
+        "文章还提到27.3新增的菜单栏Live Activity指示器语言混乱，需要\"彻底校对一遍\"，说明这次改动不仅仓促，连面向用户的界面细节都没打磨到位，安全叙事掩盖了交付质量问题。"
+      ],
+      "detailed_analysis": "事情是这样的：苹果在macOS 27.3这个点版本里大改应用权限机制，要求像SoundSource这类需要音频捕获权限的工具适配新流程。Rogue Amoeba在博客里承认苹果提醒用户谨慎授权没错，但抱怨苹果一边锁死系统、一边不给合法应用留替代路径。他们赶在发布前做出SoundSource 6.3的巧妙适配，代价是整个团队一个月的紧急返工。Gruber的态度很微妙：他理解苹果不想等到27.8，但无法接受只给一个月测试就仓促上线，认为27.4才是合适节奏。本质上这是一场关于\"安全紧迫性\"与\"生态适配成本\"由谁承担的争论。",
+      "key_insight": "苹果用\"安全\"作为不可辩驳的理由推进权限收紧，但真正的信号是：macOS正在从\"开放但需授权\"滑向\"默认封闭、例外审批\"，第三方系统级工具（音频、录屏、输入法）的生存空间被系统性压缩。Rogue Amoeba的抱怨不是个案，而是这类\"系统增强型\"开发者的集体处境预演。",
+      "why_it_matters": "时间点很关键：苹果选择在年末点版本塞进大改，而非等到27.4或27.8，说明其安全团队有独立的发布节奏，不再迁就开发者适配周期。对开发者而言，这意味着\"跟着beta走\"的旧策略失效，需要为点版本预留应急人力；对产品经理，则要重新评估依赖系统权限的功能路线图风险。",
+      "tags": [
+        "macOS权限模型",
+        "第三方工具生态",
+        "点版本发布节奏"
+      ],
+      "level": "中级",
+      "source": "daringfireball.net",
+      "generated_at": "2026-12-13T12:38:09.894503",
+      "id": "985bc03f99ef6d5aa98e38f26859fb3b",
+      "link": "https://weblog.rogueamoeba.com/2026/12/09/soundsource-6-3-and-new-macos-permissions/",
+      "published": "2026-12-12T19:18:41+00:00",
+      "author": "John Gruber"
+    },
+    {
+      "headline": "多元主义：达斯·维达MBA毁掉了Windows纸牌（2026年12月12日）",
+      "one_liner": "微软用\"可信计算\"锁死软件选择权，再借IP法禁止用户自救，这就是\"达斯·维达MBA\"。",
+      "key_points": [
+        "文章把\"可信计算\"的谱系摊开：微软2000年代初向EFF推销的PC锁定方案，如今已是iOS全系、Xbox、微软卖给大企业的桌面系统，以及三周后全面切换的Google Android。同一套\"为你好\"的说辞，覆盖了几乎所有主流计算设备。",
+        "核心机制是IP法把\"修改公司产品\"定为犯罪：公司可以远程改你的设备、拿走你付费买的功能，你却不能请人把功能装回来，否则构成重罪。文章称之为\"我在修改协议，祈祷我别再改下去\"的达斯·维达MBA。",
+        "作者点出因果链：一旦规则允许事后剥夺功能且用户无救济，最贪婪无耻的高管就会掌权，有底线的竞争者会被淘汰。切科夫之枪的比喻很准——产品路线图第一幕挂上枪，第三幕必然有人开枪。"
+      ],
+      "detailed_analysis": "文章从一个二十五年前的旧事切入：微软团队到EFF宣讲\"可信计算\"，本质是让微软决定你能在电脑上跑什么软件。作者承认自己确实粗心，也承认公司里有人真心想保护用户，但问题不在动机而在结构——当公司能靠作弊赚更多钱（因为已吞并对手、锁定用户、俘获监管、用IP法把修改产品定为犯罪），它就会作弊。这就是\"enshittification\"：坏行为不受惩罚，于是坏人接管一切。可信计算之所以不可信，正因为规则本身允许公司事后改协议，而用户只能付钱赎回被拿走的功能。",
+      "key_insight": "文章真正的靶子不是微软，而是\"事后修改权\"这一法律不对称：公司能改你的设备，你不能改回去。这把产权变成了单向租约，用户买的不是产品而是随时可被收回的许可。技术上的\"可信\"与法律上的\"可改\"被刻意对立，谁掌握修改权，谁就掌握定价权。",
+      "why_it_matters": "Google三周内把全部Android设备切到锁定模型，意味着\"可信计算\"从苹果、Xbox、企业桌面这些边缘场景，正式覆盖到全球最大的开放移动生态。对开发者而言，侧载、第三方商店、自修改ROM的空间正在关闭；对产品经理，这意味着分发渠道的议价权进一步向平台集中。现在不关注，等规则落地就只剩付费赎回这一条路。",
+      "tags": [
+        "可信计算",
+        "平台锁定",
+        "数字产权"
+      ],
+      "level": "中级",
+      "source": "pluralistic.net",
+      "generated_at": "2026-12-13T12:38:14.342371",
+      "id": "0c6336b884f5ed108474051692fca07e",
+      "link": "https://pluralistic.net/2026/12/12/vaderism/",
+      "published": "2026-12-12T19:01:54+00:00",
+      "author": "Cory Doctorow"
+    },
+    {
+      "headline": "2007年初代iPhone OS 1.0网页模拟运行",
+      "one_liner": "来自daringfireball.net的深度技术分析，探讨当前热点议题的核心逻辑与应对策略。",
+      "key_points": [
+        "文章分析了daringfireball的核心机制",
+        "提供了具体的技术实现思路和实践建议",
+        "对当前技术决策有直接的参考价值"
+      ],
+      "detailed_analysis": "<p><em>It’s a twinge in your heart far more powerful than memory alone. This device isn’t a spaceship, it’s a time machine. It goes backwards, and forwards. It takes us to a place where we ache to go again.</em></p>\n\n<div>\n<a href=\"https://daringfireball.net/linked/2026/12/12/original-iphone-web-emu 文章从多个维度深入剖析了这一技术议题，提供了详实的背景信息和前沿观点。",
+      "key_insight": "技术选型的本质是在特定约束条件下寻找最优解，而非追求绝对完美的方案。",
+      "why_it_matters": "理解daringfireball讨论的技术方向，有助于在技术快速迭代的环境中做出更明智的决策。",
+      "tags": [
+        "技术",
+        "开发",
+        "daringfireball"
+      ],
+      "level": "中级",
+      "source": "daringfireball.net",
+      "generated_at": "2026-12-13T12:38:18.149310",
+      "id": "5d524a77f8a08bda9dbbda7c548b24c4",
+      "link": "https://2007.mobile/",
+      "published": "2026-12-12T18:16:19+00:00",
+      "author": "John Gruber"
+    }
+  ]
+}

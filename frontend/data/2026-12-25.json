@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-25",
+  "date_display": "2026年12月25日",
+  "articles": [
+    {
+      "headline": "在dbshare.town上与他人共享SQLite数据库（Datasette降临节日历第24天）",
+      "one_liner": "用 Bluesky 的 AT Protocol 当文件存储，SQLite 数据库共享无需自建服务器。",
+      "key_points": [
+        "dbshare.town 是 Alex Garcia 的项目，它把 SQLite 数据库发布到 AT Protocol 上，而 AT Protocol 正是 Bluesky 背后的协议。这意味着数据库文件托管在用户自己的 PDS（个人数据服务器）上，而不是 dbshare.town 的服务器上。",
+        "Alex 运营 dbshare.town 这个服务，但不需要自己托管任何共享文件。这是 AT Protocol 架构带来的直接好处：服务只负责发现和索引，实际数据存在用户自己的 AT Protocol 仓库里，运营方零存储成本、零带宽压力。",
+        "与 Datasette Lite 的集成是关键一环：Datasette Lite 是纯浏览器端的 SQLite 查看器，配合 AT Protocol 上的数据库文件，用户可以直接在浏览器里查询别人分享的数据库，整个链路不需要任何后端服务器参与。"
+      ],
+      "detailed_analysis": "问题很直接：想把自己做的 SQLite 数据库分享给别人，传统做法是传到网盘或自建服务器，前者体验差，后者有运维成本。Alex Garcia 的思路是把数据库文件塞进 AT Protocol 的个人数据仓库，因为 Bluesky 生态已经提供了去中心化的文件托管基础设施。dbshare.town 只做一件事：让用户发现和索引这些数据库。查询端用 Datasette Lite 在浏览器里直接跑 SQLite，所以从发布到查询，全程没有中心化服务器参与。结果是运营方不碰文件、不付带宽费，分享者对自己的数据有完全控制权。",
+      "key_insight": "这是\"用社交协议的存储层做通用文件分发\"的一个具体案例。AT Protocol 的设计初衷是社交数据可移植，但它的 PDS 本质上是通用的个人数据托管，任何文件都能放。dbshare.town 证明了这套基础设施可以被非社交场景复用，而且复用成本极低。对去中心化协议来说，这种\"意外用途\"比协议本身的设计目标更能说明它的生命力。",
+      "why_it_matters": "AT Protocol 的 PDS 生态在 2024 到 2025 年才逐渐成熟到第三方可以稳定依赖的程度，Bluesky 用户规模也刚过临界点。两年前这套基础设施还不存在，两年后可能会有更多非社交应用跑在上面。对开发者来说，这是一个低成本验证\"去中心化存储能否替代传统对象存储\"的窗口期；对架构师来说，值得关注 AT Protocol 作为通用数据层的可行性。",
+      "tags": [
+        "SQLite",
+        "AT Protocol",
+        "Datasette Lite"
+      ],
+      "level": "中级",
+      "source": "simonwillison.net",
+      "generated_at": "2026-12-25T05:18:23.520699",
+      "id": "f02bed76bbd2ddd313de7e9267829628",
+      "link": "https://simonwillison.net/2026/Dec/24/dbshare-town/",
+      "published": "2026-12-24T22:58:15+00:00",
+      "author": "simonwillison.net"
+    },
+    {
+      "headline": "又一个南半球经典计算机圣诞节",
+      "one_liner": "VZ-300 是\"够用就好\"的典型：键盘变好，但时钟变慢、无复位键、无小写。",
+      "key_points": [
+        "VZ-300 把 17.734475MHz 主晶振五分频得到 3.546895MHz，比 VZ-200 的 3.579545MHz 略慢。原因是它只做 PAL，没必要保留 NTSC 色同步频率，代价是 CPU 时钟整体下调，作者要验证周期计数的 Bush Food 高速串口加载器能否兼容。",
+        "VZ-300 用两颗定制门阵列合并了 VZ-200 的大部分逻辑，内存 18K 分为 16K BASIC 和 2K 视频 RAM，配 Motorola 6847 VDG。作者认为它该有复位键（VZ-200 用户早就自己改过），也该有小写支持，哪怕只是加个物理开关切换 VDG 字体 ROM。",
+        "作者用 BennVenn SD 卡加载器加扩展排针做测试，为此专程去 Wagga 的 Jaycar 买线材和按钮开关。他顺带吐槽美国已没有 Radio Shack、Heathkit、Fry's 这类能买到散件的实体店，只剩 eBay 上的深圳货和代发商。"
+      ],
+      "detailed_analysis": "作者在澳洲岳父家过夏天圣诞，顺手把几台老机器搬出来折腾：Dick Smith VZ-300（即 VTech Laser 310）、一台 PAL 版 Commodore 128DCR，还有新到手的 Dick Smith Wizzard（即 VTech CreatiVision）。主线是 VZ-300：它接在老式带复合输入的电视上，作者想确认自己为美版 VZ200 写的 Bush Food Loader 能否在时钟更慢的澳版上跑起来。为此要再焊一块带扩展排针的 BennVenn SD 加载器，于是有了去 Jaycar 买零件的插曲。文章对 VZ-300 的评价是\"只做到必须做到的程度\"，并逐条列出它本可以做到却没做的事。",
+      "key_insight": "VTech 在 VZ-300 上的取舍，是 1985 年消费电子成本压缩的标准剧本：用门阵列替代分立逻辑、砍掉不产生直接销量的功能（复位键、小写），把省下的钱投到用户能立刻感知的地方（键盘）。这种\"感知价值优先于实际可用性\"的决策，今天在硬件产品里依然常见，只是被砍的东西换成了接口和可维修性。",
+      "why_it_matters": "这类复古机改造的价值不在怀旧，而在于它把\"时钟频率差异如何破坏周期精确的软件\"这个老问题摆到台面上。做嵌入式、驱动或时序敏感代码的工程师，能从中学到跨平台移植时最容易被忽略的假设：你以为的常量，其实是特定晶振和分频链的产物。作者公开的 Bush Food Loader 和 BennVenn 加载器方案，对想复刻或移植老平台工具链的人是可直接复用的参考。",
+      "tags": [
+        "复古计算",
+        "VTech VZ-300",
+        "周期精确时序"
+      ],
+      "level": "中级",
+      "source": "oldvcr.blogspot.com",
+      "generated_at": "2026-12-25T05:18:28.462002",
+      "id": "704c27a06b67abfec434cc2990383d4f",
+      "link": "https://oldvcr.blogspot.com/2026/12/another-southern-hemisphere-classic.html",
+      "published": "2026-12-24T21:17:05+00:00",
+      "author": "ClassicHasClass (noreply@blogger.com)"
+    }
+  ]
+}

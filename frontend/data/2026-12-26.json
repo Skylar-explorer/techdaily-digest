@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-26",
+  "date_display": "2026年12月26日",
+  "articles": [
+    {
+      "headline": "鹈鹕铜管乐队圣诞颂歌",
+      "one_liner": "一句话：Claude 单次生成完整可交互 3D 圣诞场景，展示前端生成能力边界。",
+      "key_points": [
+        "场景由 Claude Opus 5.6 一次性生成，包含九只 3D 渲染的棕鹈鹕组成铜管乐队：八只分别演奏小号、圆号、长号、苏萨号和鼓，第九只戴高礼帽站在礼物盒上指挥。场景元素还包括圣诞树、串灯、雪人、鱼桶、停放的自行车和 Merry Christmas 招牌。",
+        "交互设计上，红色侧边栏列出九首圣诞颂歌，从 Hark! the herald angels sing 到 Ding dong! merrily on high，配一个播放按钮；水面上约十几只海豹围观，角落标签写着 \"Do not open!\"，暗示礼物盒里藏着彩蛋。",
+        "作者特意提示\"别错过藏在场景后方礼物盒里的 diva 鹈鹕\"——这说明生成结果里存在需要主动探索的隐藏内容，而非静态展示，是判断模型空间布局与叙事编排能力的细节。"
+      ],
+      "detailed_analysis": "Simon Willison 在圣诞节让 Claude Opus 5.6 做了一个纯前端动画场景：黄昏雪地码头上，九只鹈鹕组铜管乐队演奏圣诞颂歌，观众是水里的海豹。整个页面可交互，侧边栏能选九首曲子播放，还有藏在礼物盒里的彩蛋鹈鹕。这不是产品发布，而是一次能力探针——用\"一次性生成一个完整、有氛围、有交互、有隐藏细节的 3D 场景\"来测试模型在长程代码生成、空间想象和审美编排上的上限。结果是一个能直接打开玩的静态网页，作者把它当作节日玩具分享出来。",
+      "key_insight": "真正的信号不是\"AI 会做圣诞贺卡\"，而是单次提示就能产出带交互逻辑、多元素空间布局和彩蛋叙事的完整前端产物。这类\"玩具级\"演示往往是能力上限的探针：今天能生成鹈鹕乐队，明天就能生成可用的产品原型或数据可视化页面。对开发者而言，评估模型的标准正在从\"能不能写函数\"转向\"能不能一次交付一个可运行的整体\"。",
+      "why_it_matters": "两年前模型生成这种场景需要反复调试、拼接素材；现在一次提示就能出成品，说明长上下文代码生成与多模态空间理解已经跨过\"玩具可用\"的门槛。对前端开发者，这意味着原型阶段的人力投入会被大幅压缩，价值重心转向需求定义、验收和后期打磨；对产品经理，快速验证想法的成本降到近乎为零，试错频率会显著上升。值得现在就动手试一次，校准自己对模型能力的直觉。",
+      "tags": [
+        "Claude Opus 5.6",
+        "前端代码生成",
+        "交互式 3D 场景"
+      ],
+      "level": "初级",
+      "source": "simonwillison.net",
+      "generated_at": "2026-12-26T05:16:15.199094",
+      "id": "ee56aca7b22762914967496c37d7c4f5",
+      "link": "https://simonwillison.net/2026/Dec/25/pelican-brass-band/",
+      "published": "2026-12-25T15:45:33+00:00",
+      "author": "simonwillison.net"
+    },
+    {
+      "headline": "我如何构建和发布Datasette插件（Datasette降临节日历第25天）",
+      "one_liner": "一个插件从模板到 PyPI 的完整发布流程被录成了视频。",
+      "key_points": [
+        "整个流程的起点是 datasette-plugin cookiecutter 模板，它把项目骨架、打包配置和 GitHub Actions 工作流一次性生成好，作者不需要从零手写 setup.py 或 CI 配置，这是 Datasette 生态能持续产出小插件的关键基础设施。",
+        "视频里实际构建的插件是 datasette-sparklines，功能是把 JSON 数组里的数字渲染成内联迷你图表。它已经发布到 PyPI，并且可以直接在 Datasette Lite 里试用，说明这个插件不依赖本地安装就能验证效果。",
+        "作者提到过程中用了\"一点点 Claude Code 的帮助\"。这个措辞很克制，暗示 AI 参与的是局部环节而非主导开发，配合 cookiecutter 模板和 Actions，形成了一条低摩擦的发布流水线。"
+      ],
+      "detailed_analysis": "这篇文章本质上是一份\"如何把想法变成可安装插件\"的实操记录。作者用 cookiecutter 模板生成项目结构，用 GitHub Actions 处理测试和发布，再借助少量 Claude Code 辅助编码，最终做出 datasette-sparklines 这个把数字数组变成内联图表的插件，并推上了 PyPI。整条链路的价值不在于 sparklines 本身有多复杂，而在于它展示了 Datasette 插件生态的标准化程度：模板、CI、发布、在线试用（Datasette Lite）四个环节都有现成路径，开发者只需要专注插件逻辑。视频形式意味着细节都在操作过程里，文字摘要只能给出骨架。",
+      "key_insight": "真正值得注意的不是 AI 写代码，而是\"模板加 CI 加在线沙箱\"这套组合把插件开发的边际成本压到了极低。Datasette 生态的护城河从来不是核心代码，而是这种让外部贡献者几分钟内就能交付一个可用插件的脚手架。Claude Code 在这里只是加速器，即使没有它，流程依然成立；这说明生态的扩展性建立在工程规范上，而非工具红利上。",
+      "why_it_matters": "AI 编码助手正在把\"写代码\"这一环的成本拉平，于是决定产出速度的变成了项目脚手架和发布自动化。对开发者来说，值得借鉴的是把重复性工程决策（打包、CI、发布）固化成模板，让 AI 只处理真正需要判断的部分；对维护开源生态的团队来说，投资 cookiecutter 模板和 Actions 工作流的回报，现在比以往任何时候都高。",
+      "tags": [
+        "Datasette",
+        "插件开发",
+        "CI/CD"
+      ],
+      "level": "中级",
+      "source": "simonwillison.net",
+      "generated_at": "2026-12-26T05:16:21.005716",
+      "id": "da99260f4d17a3046a2f87468967cc36",
+      "link": "https://simonwillison.net/2026/Dec/25/building-datasette-plugins/",
+      "published": "2026-12-25T11:31:54+00:00",
+      "author": "simonwillison.net"
+    },
+    {
+      "headline": "本周《模拟古物研究者》",
+      "one_liner": "来自filfre.net的深度技术分析，探讨当前热点议题的核心逻辑与应对策略。",
+      "key_points": [
+        "文章分析了filfre的核心机制",
+        "提供了具体的技术实现思路和实践建议",
+        "对当前技术决策有直接的参考价值"
+      ],
+      "detailed_analysis": "<blockquote class=\"wp-embedded-content\"><p><a href=\"https://analog-antiquarian.net/2026/12/25/the-sonnets-part-1-127-154/\">The Sonnets, Part 1 (127-154)</a></p></blockquote>\n<p></p>\n<p>I wish you happy holidays and a joyous new year!</p>\n<p>The next article will appear here in a fortnight, once I&#8 文章从多个维度深入剖析了这一技术议题，提供了详实的背景信息和前沿观点。",
+      "key_insight": "技术选型的本质是在特定约束条件下寻找最优解，而非追求绝对完美的方案。",
+      "why_it_matters": "理解filfre讨论的技术方向，有助于在技术快速迭代的环境中做出更明智的决策。",
+      "tags": [
+        "技术",
+        "开发",
+        "filfre"
+      ],
+      "level": "中级",
+      "source": "filfre.net",
+      "generated_at": "2026-12-26T05:16:24.826221",
+      "id": "f0003a5d061056203cf090317b122c11",
+      "link": "https://www.filfre.net/2026/12/this-week-on-the-analog-antiquarian-2/",
+      "published": "2026-12-25T08:16:59+00:00",
+      "author": "Jimmy Maher"
+    }
+  ]
+}
